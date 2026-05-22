@@ -1,9 +1,7 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
-
-import ec.edu.uce.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -19,49 +17,54 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) {
+            System.out.println("\n=== INICIANDO PRUEBAS EN LA BASE DE DATOS ===");
 
-            System.out.println("Conexion a base de datos");
+            // 1. GUARDAR (CREAR)
+            System.out.println("\n--- 1. Insertando nuevo profesor ---");
+            Profesor profesor = new Profesor();
+            profesor.setNombre("Carlos");
+            profesor.setApellido("Tambo");
+            profesor.setMateria("CCSS");
 
-            // 1. Guardar
+            this.profesorService.guardar(profesor);
+            Integer idGenerado = profesor.getId();
+            System.out.println("¡Profesor guardado exitosamente con ID: " + idGenerado + "!");
 
-            System.out.println("Insertando estudiante...");
-            Estudiante estudiante = new Estudiante();
+            // 2. BUSCAR -> Buscamos al que acabamos de crear (ID 4)
+            System.out.println("\n--- 2. Buscando al profesor recién creado ---");
+            this.profesorService.buscarPorId(idGenerado);
 
-            estudiante.setNombre("Emi");
-            estudiante.setApellido("Quimbita");
-            estudiante.setGenero("Femenino");
-            estudiante.setFechaNacimiento(LocalDate.of(2001, 6, 15));
+            // Buscar id creados
+            Integer idParaBuscar = 2;
 
-            this.estudianteService.guardar(estudiante);
+            System.out.println("\n--- 2.1. Buscando un ID personalizado ---");
+            System.out.println("Consultando los datos del ID: " + idParaBuscar);
+            this.profesorService.buscarPorId(idParaBuscar);
 
-            Integer idGenerado = estudiante.getId();
-            System.out.println("¡Estudiante guardado exitosamente con ID: " + idGenerado + "!");
+            // 3. ACTUALIZAR UN ID ESPECÍFICO
 
-            // 2. Buscar
-            System.out.println("Buscando estudiante con ID " + idGenerado + "...");
-            this.estudianteService.buscarPorId(idGenerado);
+            Integer idParaActualizar = 1;
 
-            // 3. Actualizar
+            System.out.println("\n--- 3. Actualizando el nombre del profesor con ID: " + idParaActualizar + " ---");
+            this.profesorService.actualizar(idParaActualizar, "Emily Susana");
 
-            System.out.println("Actualizando nombre del estudiante...");
-            this.estudianteService.actualizar(idGenerado, "Emilia Susana");
+            System.out.println("Verificando cambio en la base de datos:");
+            this.profesorService.buscarPorId(idParaActualizar);
 
-            System.out.println("Verificando actualizacion:");
-            this.estudianteService.buscarPorId(idGenerado);
+            // 4. ELIMINAR
+            System.out.println("\n--- 4. Eliminando al profesor  ---");
 
-            // 4. Eliminar
-            /*
-             * System.out.println("Eliminando estudiante...");
-             * this.estudianteService.eliminar(idGenerado);
-             * 
-             * System.out.println("Verificando eliminacion:");
-             * this.estudianteService.buscarPorId(idGenerado);
-             */
+            Integer idParaBorrar = 3; //
+            this.profesorService.eliminar(idParaBorrar);
 
+            System.out.println("Verificando si el ID aún existe:");
+            this.profesorService.buscarPorId(idParaBorrar);
+
+            System.out.println("\n=== PRUEBAS FINALIZADAS ===");
             return 0;
         }
     }

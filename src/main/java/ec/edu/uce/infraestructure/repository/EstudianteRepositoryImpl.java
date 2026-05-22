@@ -1,6 +1,5 @@
 package ec.edu.uce.infraestructure.repository;
 
-import javax.swing.text.html.parser.Entity;
 
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
