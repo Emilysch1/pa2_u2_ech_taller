@@ -31,8 +31,8 @@ public class EstudianteService {
     public void actualizar(Integer id, String nuevoNombre) {
         Estudiante e = this.estudianteRepository.seleccionarPorId(id);
         if (e != null) {
-            e.setNombre(nuevoNombre); // Cambia el nombre internamente
-            this.estudianteRepository.actualizar(e); // Guarda el cambio
+            e.setNombre(nuevoNombre); 
+            this.estudianteRepository.actualizar(e); 
         } else {
             System.out.println("No se pudo actualizar: estudiante no encontrado.");
         }
@@ -40,5 +40,27 @@ public class EstudianteService {
 
     public void eliminar(Integer id) {
         this.estudianteRepository.eliminar(id);
+    }
+
+    public void listarTodos() {
+        for (Estudiante e : this.estudianteRepository.seleccionarTodos()) {
+            System.out.println(e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+        }
+    }
+
+    public void consultarPorNombre(String nombre) {
+        for (Estudiante e : this.estudianteRepository.seleccionarPorNombre(nombre)) {
+            System.out.println("Estudiante encontrado: " + "\n" + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            
+        }
+    }
+
+    public void consultarPorCedula(String cedula) {
+        Estudiante e = this.estudianteRepository.seleccionarPorCedula(cedula);
+        if (e != null) {
+            System.out.println("Estudiante encontrado: " + "\n" + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+        } else {
+            System.out.println("No se encontro ningun estudiante con la cedula " + cedula);
+        }
     }
 }

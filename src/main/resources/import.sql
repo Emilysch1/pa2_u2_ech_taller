@@ -1,5 +1,6 @@
 INSERT INTO estudiante (
     estu_id, 
+    estu_cedula,
     estu_nombre,
     estu_apellido,
     estu_genero,
@@ -7,6 +8,7 @@ INSERT INTO estudiante (
 )
 VALUES (
     nextval('seq_estudiante'),
+    '1234567890',
     'Carlos',
     'Mendoza',
     'M',
