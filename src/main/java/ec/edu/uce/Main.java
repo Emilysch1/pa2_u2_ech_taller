@@ -33,6 +33,15 @@ public class Main {
             estudianteService.consultarPorNombre("Angelita");
             // Buscar por cedula
             estudianteService.consultarPorCedula("1234567890");
+            // Buscar por genero (NamedQuery)
+            estudianteService.consultarPorGenero("M");
+            // Buscar por genero (TypedNamedQuery)
+            estudianteService.consultarPorGeneroTyped("F");
+            ///Buscar por rango de fecha
+            estudianteService.consultarPorRangoFecha(LocalDate.of(1999, 11, 23), LocalDate.of(2000, 06, 9));
+
+           // Contar estudiantes
+            estudianteService.contarEstudiantes();
 
             return 0;
         }

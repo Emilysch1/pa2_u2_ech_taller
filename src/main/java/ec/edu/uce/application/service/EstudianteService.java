@@ -1,5 +1,7 @@
 package ec.edu.uce.application.service;
 
+import java.time.LocalDate;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -16,7 +18,7 @@ public class EstudianteService {
     }
 
     public Estudiante buscarPorId(Integer id) {
-        
+
         Estudiante e = this.estudianteRepository.seleccionarPorId(id);
 
         if (e != null) {
@@ -31,8 +33,8 @@ public class EstudianteService {
     public void actualizar(Integer id, String nuevoNombre) {
         Estudiante e = this.estudianteRepository.seleccionarPorId(id);
         if (e != null) {
-            e.setNombre(nuevoNombre); 
-            this.estudianteRepository.actualizar(e); 
+            e.setNombre(nuevoNombre);
+            this.estudianteRepository.actualizar(e);
         } else {
             System.out.println("No se pudo actualizar: estudiante no encontrado.");
         }
@@ -50,17 +52,47 @@ public class EstudianteService {
 
     public void consultarPorNombre(String nombre) {
         for (Estudiante e : this.estudianteRepository.seleccionarPorNombre(nombre)) {
-            System.out.println("Estudiante encontrado: " + "\n" + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
-            
+            System.out.println(
+                    "Estudiante encontrado: " + "\n" + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+
         }
     }
 
     public void consultarPorCedula(String cedula) {
         Estudiante e = this.estudianteRepository.seleccionarPorCedula(cedula);
         if (e != null) {
-            System.out.println("Estudiante encontrado: " + "\n" + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            System.out.println(
+                    "Estudiante encontrado: " + "\n" + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
         } else {
             System.out.println("No se encontro ningun estudiante con la cedula " + cedula);
         }
     }
+
+    public void consultarPorGenero(String genero) {
+        for (Estudiante e : this.estudianteRepository.seleccionarPorGenero(genero)) {
+            System.out.println(
+                    "Estudiante (NamedQuery): " + e.getNombre() + " " + e.getApellido() + " - " + e.getGenero());
+        }
+    }
+
+    public void consultarPorGeneroTyped(String genero) {
+        for (Estudiante e : this.estudianteRepository.seleccionarPorGeneroTyped(genero)) {
+            System.out.println(
+                    "Estudiante (TypedNamedQuery): " + e.getNombre() + " " + e.getApellido() + " - " + e.getGenero());
+        }
+    }
+
+    public void consultarPorRangoFecha(LocalDate inicio, LocalDate fin) {
+        for (Estudiante e : this.estudianteRepository.seleccionarPorRangoFecha(inicio, fin)) {
+            System.out.println("Estudiante (Rango Fecha): " + e.getNombre() + " " + e.getApellido() + " - "
+                    + e.getFechaNacimiento());
+        }
+
+    }
+
+    public void contarEstudiantes() {
+        Long total = this.estudianteRepository.seleccionarContar();
+        System.out.println("Total de estudiantes: " + total);
+    }
+
 }
