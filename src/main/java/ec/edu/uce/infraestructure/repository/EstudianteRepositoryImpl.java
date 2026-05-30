@@ -45,24 +45,26 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public List<Estudiante> seleccionarTodos() {
         TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e", Estudiante.class);
         return miQuery.getResultList();
-   
+
     }
 
     @Override
     public List<Estudiante> seleccionarPorNombre(String nombre) {
-        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1", Estudiante.class);
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1",
+                Estudiante.class);
         miQuery.setParameter("nombre1", nombre);
         return miQuery.getResultList();
     }
 
     @Override
     public Estudiante seleccionarPorCedula(String cedula) {
-       TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula", Estudiante.class);
-       miQuery.setParameter("cedula", cedula);
-       //return miQuery.getSingleResult();
-       //return miQuery.getResultList().get(1);
-      // return miQuery.getResultList().getFirst();
-       return miQuery.getResultList().getLast();
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula",
+                Estudiante.class);
+        miQuery.setParameter("cedula", cedula);
+        // return miQuery.getSingleResult();
+        // return miQuery.getResultList().get(1);
+        // return miQuery.getResultList().getFirst();
+        return miQuery.getResultList().getLast();
     }
 
     @Override
@@ -71,29 +73,39 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         myQuery.setParameter("genero", genero);
         return (List<Estudiante>) myQuery.getResultList();
     }
-        @Override
+
+    @Override
     public List<Estudiante> seleccionarPorGeneroTyped(String genero) {
         TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorGenero", Estudiante.class);
         myQuery.setParameter("genero", genero);
         return myQuery.getResultList();
-        
+
     }
-    //Query
-    //1.1 TypedQuery
-    //1.2 NamedQuery
+    // Query
+    // 1.1 TypedQuery
+    // 1.2 NamedQuery
 
-        @Override
-        public List<Estudiante> seleccionarPorRangoFecha(LocalDate FechaInicio, LocalDate FechaFin) {
-            TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
-            myQuery.setParameter("inicio", FechaInicio);
-            myQuery.setParameter("fin", FechaFin);
-            return myQuery.getResultList();
-        }
+    @Override
+    public List<Estudiante> seleccionarPorRangoFecha(LocalDate FechaInicio, LocalDate FechaFin) {
+        TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
+        myQuery.setParameter("inicio", FechaInicio);
+        myQuery.setParameter("fin", FechaFin);
+        return myQuery.getResultList();
+    }
 
-        @Override
-        public Long seleccionarContar() {
-          TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
-            return myQuery.getSingleResult();
-        }
+    @Override
+    public Long seleccionarContar() {
+        TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
+        return myQuery.getSingleResult();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarTodosNative() {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM estudiante", Estudiante.class);
+        return (List<Estudiante>) myQuery.getResultList();
+
+    }
+
+    // NativeQuery
 
 }

@@ -28,7 +28,7 @@ public class Main {
 
             System.out.println("--- Iniciando Pruebas de Estudiantes ---");
             // Listar Estudiante
-            estudianteService.listarTodos();
+           /*  estudianteService.listarTodos();
             // Buscar por nombre
             estudianteService.consultarPorNombre("Angelita");
             // Buscar por cedula
@@ -37,12 +37,14 @@ public class Main {
             estudianteService.consultarPorGenero("M");
             // Buscar por genero (TypedNamedQuery)
             estudianteService.consultarPorGeneroTyped("F");
-            ///Buscar por rango de fecha
+            /// Buscar por rango de fecha
             estudianteService.consultarPorRangoFecha(LocalDate.of(1999, 11, 23), LocalDate.of(2000, 06, 9));
 
-           // Contar estudiantes
-            estudianteService.contarEstudiantes();
+            // Contar estudiantes
+            estudianteService.contarEstudiantes();*/
 
+            // Listar estudiantes con query nativa
+            estudianteService.listarTodosNative();
             return 0;
         }
     }
