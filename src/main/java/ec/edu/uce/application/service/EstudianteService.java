@@ -1,6 +1,7 @@
 package ec.edu.uce.application.service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
@@ -97,8 +98,25 @@ public class EstudianteService {
 
     public void listarTodosNative() {
         for (Estudiante e : this.estudianteRepository.seleccionarTodosNative()) {
-            System.out.println("Estudiante query nativa");
-            System.out.println(e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            System.out.println("Estudiante: " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+        }
+    }
+
+    public void listarTodosCriteria() {
+        for (Estudiante e : this.estudianteRepository.seleccionarTodosCriteria()) {
+            System.out.println("Estudiante: " + e);
+        }
+    }
+
+    public void consultarPorNombreCriteria(String nombre) {
+        for (Estudiante e : this.estudianteRepository.seleccionarPorNombreCriteria(nombre)) {
+            System.out.println("Estudiante encontrado: " + e);
+        }
+    }
+
+    public void consultarDinamicoCriteria(String nombre, String apellido) {
+        for (Estudiante e : this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido)) {
+            System.out.println("Estudiante encontrado: " + e);
         }
     }
 

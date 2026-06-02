@@ -15,17 +15,17 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "estudiante")
 @NamedQueries({
-    @NamedQuery(name = "Estudiante.buscarPorGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
-    @NamedQuery(name = "Estudiante.buscarPorNombre", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
-    @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
-    @NamedQuery(name ="Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e")
+        @NamedQuery(name = "Estudiante.buscarPorGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
+        @NamedQuery(name = "Estudiante.buscarPorNombre", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
+        @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
+        @NamedQuery(name = "Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e")
 })
 public class Estudiante {
 
-   @Id
+    @Id
     @SequenceGenerator(name = "seq_estudiante_generador", sequenceName = "seq_estudiante", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_estudiante_generador")
-    
+
     @Column(name = "estu_id")
     private Integer id;
 
@@ -40,7 +40,6 @@ public class Estudiante {
 
     @Column(name = "estu_genero")
     private String genero;
-  
 
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
@@ -77,7 +76,7 @@ public class Estudiante {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-      public String getGenero() {
+    public String getGenero() {
         return genero;
     }
 
@@ -91,6 +90,13 @@ public class Estudiante {
 
     public void setCedula(String cedula) {
         this.cedula = cedula;
+    }
+
+    @Override
+    public String toString() {
+        return id + ": " +
+                nombre + " "
+                + apellido;
     }
 
 }
