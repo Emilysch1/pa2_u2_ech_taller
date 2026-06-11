@@ -1,6 +1,10 @@
 package ec.edu.uce;
 
+import java.time.LocalDateTime;
+
+import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.domain.model.Ciudadano;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -16,22 +20,21 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private CiudadanoService ciudadanoService;
 
         @Override
         public int run(String... args) {
 
-            System.out.println("--- Iniciando Pruebas de Estudiantes ---");
+            System.out.println("--- Iniciando ---");
 
-            estudianteService.listarTodosCriteria();
+            Ciudadano c = new Ciudadano();
+            c.setNombre("Juan");
+            c.setFechaNacimiento(LocalDateTime.now());
 
-            estudianteService.consultarPorNombreCriteria("Emily");
-            // consulta de esyudiante amenos q uno de ellos sea nulos
+            this.ciudadanoService.guardar(c);
 
-            estudianteService.consultarDinamicoCriteria("Emily", null);
-            estudianteService.consultarDinamicoCriteria(null, "Chango");
-            estudianteService.consultarDinamicoCriteria("Emily", "Chango");
-            estudianteService.consultarDinamicoCriteria(null, null);
+            System.out.println("--- Finalizando ---");
+
 
             return 0;
         }
