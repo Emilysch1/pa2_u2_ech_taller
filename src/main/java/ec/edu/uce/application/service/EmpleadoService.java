@@ -1,8 +1,5 @@
 package ec.edu.uce.application.service;
 
-import java.time.LocalDateTime;
-
-import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.domain.repository.EmpleadoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -14,9 +11,6 @@ public class EmpleadoService {
 
     @Inject
     private EmpleadoRepository empleadoRepository;
-
-    @Inject
-    private CiudadanoService ciudadanoService;
 
     @Transactional // todo lo q esta ahi es una trnasaccion
     public void guardar(Empleado empleado) {
